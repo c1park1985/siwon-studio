@@ -1081,16 +1081,16 @@ curl -X POST "${REST_BASE}/studio_tasks?key=${firebaseConfig.apiKey}" \\
 
 ## 매거진 캘린더 작성 규칙 (studio_tasks, kind="magazine")
 시원님은 **검토하고 업로드만** 합니다. 초안은 AI가 끝까지 채워 둡니다.
-- 문서 1건 = 초안 1건. 같은 날 여러 건이면 `date` 를 같게 해 여러 문서로 넣습니다. (화면에 +N 배지로 표시)
-- `kind` 는 반드시 "magazine". `reviewStatus` 는 "검수 대기"로 만들고, 시원님이 직접 바꿉니다. (AI가 임의로 "업로드 완료"로 바꾸지 않습니다)
-- 만들기 전에 `studio_tasks/magazine_settings` 의 `topicMemo` 를 먼저 읽고 주제를 맞춥니다. 비어 있으면 팝업·전시·트렌드·라이프스타일 중에서 제안합니다.
-- `channels` 는 JSON 을 **문자열**로 넣습니다. 형식:
+- 문서 1건 = 초안 1건. 같은 날 여러 건이면 \`date\` 를 같게 해 여러 문서로 넣습니다. (화면에 +N 배지로 표시)
+- \`kind\` 는 반드시 "magazine". \`reviewStatus\` 는 "검수 대기"로 만들고, 시원님이 직접 바꿉니다. (AI가 임의로 "업로드 완료"로 바꾸지 않습니다)
+- 만들기 전에 \`studio_tasks/magazine_settings\` 의 \`topicMemo\` 를 먼저 읽고 주제를 맞춥니다. 비어 있으면 팝업·전시·트렌드·라이프스타일 중에서 제안합니다.
+- \`channels\` 는 JSON 을 **문자열**로 넣습니다. 형식:
   {"insta":{"slides":[{"headline":"...","body":"...","visual":"..."}],"caption":"...","hashtags":"#..."},"blog":{"title":"...","body":"...","tags":"..."},"youtube":{"format":"쇼츠","title":"...","thumbnail":"...","hook":"...","script":"...","outro":"..."}}
 - 채널별 분담: 인스타 캐러셀·유튜브 대본은 **뮤즈**, 네이버 블로그 원고는 **버드**, 출처·팩트체크는 **클로드**, 일정·상태 정리는 **나무**.
 - 인스타는 6장 기준(1장 훅 → 2~5장 내용 → 6장 저장 유도), 캡션은 담백하게 2~4문장, 해시태그 7개 이내.
 - 블로그는 네이버 형식(소제목 2~3개, 800~1200자, 사진 들어갈 자리 표시), 태그는 쉼표로 구분.
 - 유튜브는 쇼츠면 후킹 3초·본론 30초·마무리 5초 분량의 말하는 문장으로.
-- `sourceNote` 에 참고한 보도자료·공식 계정·확인 날짜를 적습니다. 확인하지 않은 내용은 "확인 필요"라고 씁니다.
+- \`sourceNote\` 에 참고한 보도자료·공식 계정·확인 날짜를 적습니다. 확인하지 않은 내용은 "확인 필요"라고 씁니다.
 
 ## 매거진 초안 추가 (POST)
 curl -X POST "${REST_BASE}/studio_tasks?key=${firebaseConfig.apiKey}" \\
@@ -1098,7 +1098,7 @@ curl -X POST "${REST_BASE}/studio_tasks?key=${firebaseConfig.apiKey}" \\
   -d '{"fields":{"kind":{"stringValue":"magazine"},"date":{"stringValue":"2026-12-22"},"title":{"stringValue":"성수 연말 팝업 4곳"},"topic":{"stringValue":"팝업·전시"},"reviewStatus":{"stringValue":"검수 대기"},"assignee":{"stringValue":"뮤즈 (Muse)"},"assigneeId":{"stringValue":"muse"},"sourceNote":{"stringValue":"브랜드 공식 인스타 12/19 확인"},"channels":{"stringValue":"{\"insta\":{\"slides\":[],\"caption\":\"\",\"hashtags\":\"\"},\"blog\":{\"title\":\"\",\"body\":\"\",\"tags\":\"\"},\"youtube\":{\"format\":\"쇼츠\",\"title\":\"\",\"hook\":\"\",\"script\":\"\",\"outro\":\"\"}}"},"createdAt":{"timestampValue":"2026-12-18T10:30:00+09:00"}}}'
 
 ## 주의
-- 문서 전체를 덮어쓰지 말고, 고칠 때는 PATCH를 쓰되 `&updateMask.fieldPaths=바꿀필드`를 꼭 붙입니다. (예: `&updateMask.fieldPaths=status`)
+- 문서 전체를 덮어쓰지 말고, 고칠 때는 PATCH를 쓰되 \`&updateMask.fieldPaths=바꿀필드\`를 꼭 붙입니다. (예: \`&updateMask.fieldPaths=status\`)
 - 민감한 개인정보(주민등록번호·계좌·비밀번호)는 메모에 남기지 않습니다.`;
 }
 
