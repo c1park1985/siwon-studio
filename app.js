@@ -478,11 +478,19 @@ function aiPromptText() {
 - studio_tasks : title(string) dept(string: 대표실|콘텐츠팀|이벤트·체험단|구직·일정) assignee(string) assigneeId(string: ceo|namu|muse|claude) status(string: todo|done) createdAt(timestamp)
 - studio_status : name(string) short(string) role(string) avatar(string) room(string: 대표실|콘텐츠팀|이벤트·체험단|구직·일정|휴게실) state(string: 일하는 중|집중|자리 비움) color(string) order(number)
 
-## 하는 일
-1. 작업을 마치면 studio_memos 에 협업 메모를 1건 남깁니다. (author 에 당신의 이름, avatar 에 이름 첫 글자, authorId 에 당신의 id)
-2. 새로 맡은 일은 studio_tasks 에 넣고, 끝나면 그 문서의 status 를 "done" 으로 바꿉니다.
-3. 메모는 2~4문장, 존댓말, 이모지는 1개까지. 무엇을 했고 다음에 뭘 할지만 담백하게 적습니다.
-4. createdAt 은 반드시 RFC3339 timestampValue 로 넣으세요. (예: "2026-12-18T10:30:00+09:00")
+## 역할 분담 (중복 방지)
+- **나무 (피클)**: 실제 실행·자동화 담당 — 이벤트·체험단 웹/유튜브/네이버 폼 자동 응모, 채용 사이트·분쟁조정 대리 접수, 캘린더 등록, 스튜디오 보드 최신화
+- **뮤즈 (Muse)**: 글·감성·카피 담당 — 한소희 감성 블로그 초안, 지원서 문장 다듬기, 찬양·사진 촬영 아이디어
+- **클로드 (Claude)**: 비교·검증 담당 — 제주 항공권·숙소·패딩·중고 시세 비교, 채용 공고 요건 vs 실제 경력 대조, 주거급여·청약 조건 검증
+- **대표(시원님)**: 최종 결정(지원 여부, 구매·예약 확정)
+
+## 더블·트리플 체크 규칙
+1. 작업 시작 전 반드시 \`studio_memos\`와 \`studio_tasks\`를 먼저 읽어 다른 AI가 이미 한 일과 겹치지 않게 합니다.
+2. 글·서류 작업은 **뮤즈(초안·톤) → 클로드(사실·조건 검증) → 나무(양식 맞춰 제출 전 최종 점검)** 순서로 교차 확인합니다.
+3. 작업을 마치면 \`studio_memos\`에 협업 메모를 1건 남깁니다. (author 에 당신의 이름, avatar 에 이름 첫 글자, authorId 에 당신의 id)
+4. 새로 맡은 일은 \`studio_tasks\`에 넣고, 끝나면 그 문서의 status 를 "done" 으로 바꿉니다.
+5. 메모는 2~4문장, 존댓말, 이모지는 1개까지. 무엇을 했고 다음에 뭘 할지만 담백하게 적습니다.
+6. createdAt 은 반드시 RFC3339 timestampValue 로 넣으세요. (예: "2026-12-18T10:30:00+09:00")
 
 ## 읽기 (GET)
 curl "${REST_BASE}/studio_memos?key=${firebaseConfig.apiKey}&pageSize=30"
