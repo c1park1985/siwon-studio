@@ -34,6 +34,7 @@ const ROOMS = [
   { name: "휴게실",      emoji: "☕" }
 ];
 const DEPTS = ["대표실", "콘텐츠팀", "이벤트·체험단", "구직·일정"];
+const DEPT_BY_TAB = { ceo: "대표실", content: "콘텐츠팀", event: "이벤트·체험단", job: "구직·일정" };
 const STATES = ["일하는 중", "집중", "자리 비움"];
 
 const PALETTE = ["#e8defd", "#d9f4e8", "#fde3f0", "#e2eafc", "#fdf0d9", "#e4f7f4", "#f7e4f6"];
@@ -191,7 +192,7 @@ function renderMembers() {
   const ai = aiMembers();
   el.officeTitle.textContent = `AI 비서 ${ai.length}명이 사무실에 있어요`;
   const working = ai.filter((m) => m.state === "일하는 중").length;
-  el.badge.textContent = `근무 중 · 대표 시원 + AI 비서 ${ai.length}명 · ${working}명 일하는 중`;
+  el.badge.textContent = `근무 중 · 대표 시원 + AI 비서 ${ai.length}명`;
 
   // 작성자 칩
   el.authorPick.innerHTML = "";
@@ -368,9 +369,9 @@ function roomClass(name) {
 /* ── 업무 보드 ── */
 function renderBoard() {
   if (state.tab === "chat" || state.tab === "floor") return;
-  const dept = state.tab;
+  const dept = DEPT_BY_TAB[state.tab] || state.tab;
   const meta = ROOMS.find((r) => r.name === dept);
-  el.boardTitle.textContent = dept === "대표실" ? "대표실 · 업무 보드" : `${dept} · 업무 보드`;
+  el.boardTitle.textContent = `${dept} · 업무 보드`;
   el.boardEmoji.textContent = meta ? meta.emoji : "🏢";
   const list = state.tasks.filter((t) => t.dept === dept);
   const open = list.filter((t) => t.status !== "done").length;
@@ -425,7 +426,7 @@ el.addTask.addEventListener("submit", async (e) => {
   try {
     await addDoc(collection(db, COL_TASKS), {
       title,
-      dept: state.tab,
+      dept: DEPT_BY_TAB[state.tab] || state.tab,
       assignee: m ? m.name : "미정",
       assigneeId: m ? m.id : "",
       status: "todo",
