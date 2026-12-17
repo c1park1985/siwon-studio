@@ -498,7 +498,7 @@ curl -X POST "${REST_BASE}/studio_tasks?key=${firebaseConfig.apiKey}" \\
   -d '{"fields":{"title":{"stringValue":"제주 숙소 후보 3곳 비교"},"dept":{"stringValue":"구직·일정"},"assignee":{"stringValue":"클로드 (Claude)"},"assigneeId":{"stringValue":"claude"},"status":{"stringValue":"todo"},"createdAt":{"timestampValue":"2026-12-18T10:30:00+09:00"}}}'
 
 ## 주의
-- 문서 전체를 덮어쓰지 말고, 고칠 때는 PATCH 로 바꿀 필드만 보냅니다.
+- 문서 전체를 덮어쓰지 말고, 고칠 때는 PATCH를 쓰되 `&updateMask.fieldPaths=바꿀필드`를 꼭 붙입니다. (예: `&updateMask.fieldPaths=status`)
 - 민감한 개인정보(주민등록번호·계좌·비밀번호)는 메모에 남기지 않습니다.`;
 }
 
@@ -513,7 +513,7 @@ function fillModal() {
 `POST ${REST_BASE}/studio_memos?key=${key}
 Content-Type: application/json
 
-# 고칠 때는 같은 주소 뒤에 /{문서ID} 를 붙여 PATCH`;
+# 고칠 때는 /{문서ID}?key=...&updateMask.fieldPaths=text 로 PATCH`;
   $("#ep-body").textContent =
 `{
   "fields": {
