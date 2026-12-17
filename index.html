@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f2fb">
 <title>시원 스튜디오 · SIWON STUDIO</title>
-<meta name="description" content="시원님의 1인 AI 오피스 — 나무(피클)·뮤즈·클로드가 함께 일하는 실시간 협업 스튜디오">
+<meta name="description" content="시원님의 1인 AI 오피스 — 나무(피클)·뮤즈·클로드·버드가 함께 일하는 실시간 협업 스튜디오">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
           <h1>시원 스튜디오</h1>
         </div>
       </div>
-      <p class="tagline">시원님의 1인 AI 오피스 · 나무(피클) · 뮤즈 · 클로드가 함께 일하고 있어요</p>
+      <p class="tagline">시원님의 1인 AI 오피스 · 나무(피클) · 뮤즈 · 클로드 · 버드가 함께 일하고 있어요</p>
       <div class="status-badge">
         <span class="dot live"></span>
         <span id="badge-text">근무 중 · 대표 시원 + AI 비서 3명</span>
@@ -64,6 +64,7 @@
     <button class="tab" data-tab="content"  role="tab" type="button">콘텐츠팀</button>
     <button class="tab" data-tab="event"    role="tab" type="button">이벤트·체험단</button>
     <button class="tab" data-tab="job"      role="tab" type="button">구직·일정</button>
+    <button class="tab" data-tab="magazine" role="tab" type="button">📰 매거진 캘린더</button>
   </nav>
 
   <!-- ░░ 사내 채팅방 ░░ -->
@@ -128,6 +129,55 @@
     <div class="tasks" id="tasks"></div>
   </section>
 
+  <!-- ░░ 매거진 캘린더 ░░ -->
+  <section class="panel magazine-panel hidden" id="panel-magazine">
+    <div class="panel-head plain">
+      <div class="room-emoji">📰</div>
+      <div>
+        <h3>매거진 캘린더</h3>
+        <p>AI가 보도자료·트렌드를 읽고 만든 초안을 검수하고 업로드만 하면 돼요</p>
+      </div>
+      <span class="live-pill"><i></i>실시간</span>
+    </div>
+
+    <div class="mag-topic">
+      <div class="mag-topic-head">
+        <label for="mag-topic-input">매거진 주제·키워드 메모</label>
+        <span id="mag-topic-state" class="mag-topic-state">AI가 이 메모를 읽고 주제를 잡아요</span>
+      </div>
+      <div class="mag-topic-row">
+        <input id="mag-topic-input" type="text" placeholder="예: 서울 연말 팝업·전시·트렌드 / 고양이와 사는 집 (비워 두면 AI가 알아서 제안)">
+        <button class="mini-btn ghost" id="mag-topic-save" type="button">저장</button>
+      </div>
+    </div>
+
+    <div class="mag-bar">
+      <div class="mag-month">
+        <button class="mag-nav" id="mag-prev" type="button" aria-label="이전 달">‹</button>
+        <b id="mag-month-label">2026년 12월</b>
+        <button class="mag-nav" id="mag-next" type="button" aria-label="다음 달">›</button>
+        <button class="mag-today" id="mag-today" type="button">오늘</button>
+      </div>
+      <div class="mag-filters" id="mag-filters" role="group" aria-label="검수 상태 필터"></div>
+      <button class="mini-btn pink" id="mag-new" type="button">+ 새 매거진 초안</button>
+    </div>
+
+    <div class="mag-legend">
+      <span class="lg wait"><i></i>검수 대기</span>
+      <span class="lg done"><i></i>검수 완료</span>
+      <span class="lg up"><i></i>업로드 완료</span>
+      <span class="mag-sum" id="mag-sum"></span>
+    </div>
+
+    <div class="cal" id="cal">
+      <div class="cal-dow" id="cal-dow">
+        <span class="sun">SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <p class="mag-note">💡 빈 날짜를 누르면 새 초안을 만들고, 카드를 누르면 검수 화면이 열려요. 상태 변경은 바로 저장됩니다.</p>
+  </section>
+
   <footer class="foot">
     <span>SIWON STUDIO · 시원님의 1인 AI 오피스</span>
     <span class="sync" id="sync">연결 중…</span>
@@ -141,7 +191,7 @@
       <h3 id="modal-ai-title">🔗 AI 연동</h3>
       <button class="x" type="button" data-close>✕</button>
     </div>
-    <p class="sheet-desc">뮤즈(ChatGPT) · 클로드(Claude) · 나무(피클)가 <b>같은 Firestore 데이터베이스</b>를 읽고 쓸 수 있어요. 아래 주소와 지침을 각 AI에게 붙여 넣으면 이 스튜디오에 바로 참여합니다.</p>
+    <p class="sheet-desc">뮤즈(ChatGPT) · 클로드(Claude) · 버드(Naver Bird) · 나무(피클)가 <b>같은 Firestore 데이터베이스</b>를 읽고 쓸 수 있어요. 아래 주소와 지침을 각 AI에게 붙여 넣으면 이 스튜디오에 바로 참여합니다.</p>
 
     <div class="kv">
       <div class="kv-row"><span>프로젝트</span><b>siwon-studio</b></div>
@@ -194,6 +244,48 @@
       </label>
       <label class="field"><span>아바타 글자 (1자)</span><input id="inv-avatar" type="text" maxlength="2" placeholder="예: 제"></label>
       <button class="submit wide" type="submit">사무실에 초대하기</button>
+    </form>
+  </div>
+</div>
+
+<!-- ░░ 매거진 검수 모달 ░░ -->
+<div class="modal hidden" id="modal-mag" role="dialog" aria-modal="true" aria-labelledby="mag-modal-date">
+  <div class="sheet mag-sheet">
+    <div class="sheet-head mag-sheet-head">
+      <div>
+        <p class="mag-sheet-eyebrow">MAGAZINE REVIEW</p>
+        <h3 id="mag-modal-date">2026년 12월 18일</h3>
+      </div>
+      <button class="x dark" type="button" data-close>✕</button>
+    </div>
+    <div id="mag-modal-body"></div>
+  </div>
+</div>
+
+<!-- ░░ 새 매거진 초안 모달 ░░ -->
+<div class="modal hidden" id="modal-mag-new" role="dialog" aria-modal="true" aria-labelledby="mag-new-title">
+  <div class="sheet small">
+    <div class="sheet-head">
+      <h3 id="mag-new-title">+ 새 매거진 초안</h3>
+      <button class="x" type="button" data-close>✕</button>
+    </div>
+    <p class="sheet-desc">날짜와 제목만 정해 두면 됩니다. 내용은 <b>나무·뮤즈·클로드</b>가 채워 넣어요.</p>
+    <form id="mag-new-form" autocomplete="off">
+      <label class="field"><span>날짜</span><input id="mag-new-date" type="date" required></label>
+      <label class="field"><span>카드 제목 (짧게)</span><input id="mag-new-name" type="text" placeholder="예: 서울 연말 팝업 5곳" required></label>
+      <label class="field"><span>주제</span>
+        <input id="mag-new-topic" type="text" list="mag-topic-list" placeholder="예: 팝업·전시">
+        <datalist id="mag-topic-list">
+          <option value="팝업·전시"></option>
+          <option value="트렌드"></option>
+          <option value="라이프스타일"></option>
+          <option value="고양이"></option>
+          <option value="공간·인테리어"></option>
+        </datalist>
+      </label>
+      <label class="field"><span>작성 AI</span><select id="mag-new-assignee"></select></label>
+      <label class="field"><span>참고 메모 (보도자료·출처)</span><input id="mag-new-source" type="text" placeholder="예: 12월 전시 보도자료 모음, 공식 계정 일정 재확인 필요"></label>
+      <button class="submit wide" type="submit">캘린더에 올리기</button>
     </form>
   </div>
 </div>

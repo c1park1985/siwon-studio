@@ -80,10 +80,24 @@ cat >"$D/claude.json" <<'EOF'
 }}
 EOF
 
+cat >"$D/bird.json" <<'EOF'
+{"fields":{
+ "name":{"stringValue":"버드 (Naver Bird)"},
+ "short":{"stringValue":"버드"},
+ "role":{"stringValue":"네이버 블로그·네이버 계정 전담"},
+ "avatar":{"stringValue":"버"},
+ "room":{"stringValue":"콘텐츠팀"},
+ "state":{"stringValue":"일하는 중"},
+ "color":{"stringValue":"#d6f0ff"},
+ "order":{"integerValue":"4"}
+}}
+EOF
+
 put studio_status ceo    "$D/ceo.json"
 put studio_status namu   "$D/namu.json"
 put studio_status muse   "$D/muse.json"
 put studio_status claude "$D/claude.json"
+put studio_status bird   "$D/bird.json"
 
 # ── 웰컴 메모 ──
 mk_memo() { # mk_memo <author> <authorId> <avatar> <time> <text> <file>
