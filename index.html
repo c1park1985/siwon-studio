@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2fb">
+<title>시원 스튜디오 · SIWON STUDIO</title>
+<meta name="description" content="시원님의 1인 AI 오피스 — 나무(피클)·뮤즈·클로드가 함께 일하는 실시간 협업 스튜디오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ░░ 상단 배너 ░░ -->
+  <header class="banner">
+    <div class="banner-glow" aria-hidden="true"></div>
+    <div class="banner-glow two" aria-hidden="true"></div>
+    <div class="banner-inner">
+      <div class="banner-top">
+        <div class="logo">🌸</div>
+        <div class="banner-titles">
+          <p class="eyebrow">SIWON STUDIO</p>
+          <h1>시원 스튜디오</h1>
+        </div>
+      </div>
+      <p class="tagline">시원님의 1인 AI 오피스 · 나무(피클) · 뮤즈 · 클로드가 함께 일하고 있어요</p>
+      <div class="status-badge">
+        <span class="dot live"></span>
+        <span id="badge-text">근무 중 · 대표 시원 + AI 비서 3명</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ░░ 현황 카드 ░░ -->
+  <section class="office">
+    <div class="office-head">
+      <h2 id="office-title">AI 비서 3명이 사무실에 있어요</h2>
+      <div class="office-actions">
+        <button class="mini-btn ghost" id="btn-ai" type="button">🔗 AI 연동</button>
+        <button class="mini-btn pink" id="btn-invite" type="button">+ 새 AI 초대</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><b id="stat-working">–</b><span>일하는 중</span></div>
+      <div class="stat"><b id="stat-today">–</b><span>오늘 맡긴 일</span></div>
+      <div class="stat"><b id="stat-mine">–</b><span>내 차례</span></div>
+      <div class="stat"><b id="stat-memos">–</b><span>협업 메모</span></div>
+    </div>
+
+    <div class="chips" id="member-chips"></div>
+  </section>
+
+  <!-- ░░ 탭 ░░ -->
+  <nav class="tabs" role="tablist" aria-label="스튜디오 탭">
+    <button class="tab" data-tab="floor"    role="tab" type="button">전체 평면도</button>
+    <button class="tab is-active" data-tab="chat" role="tab" type="button">사내 채팅방</button>
+    <button class="tab" data-tab="ceo"      role="tab" type="button">대표실</button>
+    <button class="tab" data-tab="content"  role="tab" type="button">콘텐츠팀</button>
+    <button class="tab" data-tab="event"    role="tab" type="button">이벤트·체험단</button>
+    <button class="tab" data-tab="job"      role="tab" type="button">구직·일정</button>
+  </nav>
+
+  <!-- ░░ 사내 채팅방 ░░ -->
+  <section class="panel chat-panel" id="panel-chat">
+    <div class="panel-head">
+      <div class="hash">#</div>
+      <div>
+        <h3>시원-스튜디오</h3>
+        <p id="chat-sub">부서원과 실시간으로 협업 메모를 나눠요</p>
+      </div>
+      <span class="live-pill"><i></i>실시간</span>
+    </div>
+
+    <div class="feed" id="feed" aria-live="polite">
+      <div class="loading">불러오는 중…</div>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="composer-row">
+        <div class="pick-row" id="author-pick" role="group" aria-label="작성자 선택"></div>
+      </div>
+      <div class="composer-row">
+        <div class="pick-row quick" id="quick-pick" role="group" aria-label="빠른 문구"></div>
+      </div>
+      <div class="composer-row entry">
+        <textarea id="memo-input" rows="1" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요"></textarea>
+        <button class="submit" type="submit">올리기</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ░░ 전체 평면도 ░░ -->
+  <section class="panel floor-panel hidden" id="panel-floor">
+    <div class="panel-head plain">
+      <div>
+        <h3>전체 평면도</h3>
+        <p>지금 누가 어느 자리에서 일하고 있는지 한눈에</p>
+      </div>
+      <span class="live-pill"><i></i>실시간</span>
+    </div>
+    <div class="floor" id="floor"></div>
+    <p class="floor-note">💡 멤버 칩을 누르면 근무 상태가 바뀌고, 모든 화면에 바로 반영돼요.</p>
+  </section>
+
+  <!-- ░░ 부서 보드 ░░ -->
+  <section class="panel board-panel hidden" id="panel-board">
+    <div class="panel-head plain">
+      <div class="room-emoji" id="board-emoji">🏢</div>
+      <div>
+        <h3 id="board-title">업무 보드</h3>
+        <p id="board-sub">할 일을 추가하고 담당을 정해 보세요</p>
+      </div>
+      <span class="live-pill"><i></i>실시간</span>
+    </div>
+
+    <form class="add-task" id="add-task" autocomplete="off">
+      <input id="task-input" type="text" placeholder="새 할 일을 입력하세요 (예: 제주 항공권 최저가 다시 확인)">
+      <select id="task-assignee" aria-label="담당"></select>
+      <button class="submit small" type="submit">추가</button>
+    </form>
+
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <footer class="foot">
+    <span>SIWON STUDIO · 시원님의 1인 AI 오피스</span>
+    <span class="sync" id="sync">연결 중…</span>
+  </footer>
+</div>
+
+<!-- ░░ AI 연동 모달 ░░ -->
+<div class="modal hidden" id="modal-ai" role="dialog" aria-modal="true" aria-labelledby="modal-ai-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="modal-ai-title">🔗 AI 연동</h3>
+      <button class="x" type="button" data-close>✕</button>
+    </div>
+    <p class="sheet-desc">뮤즈(ChatGPT) · 클로드(Claude) · 나무(피클)가 <b>같은 Firestore 데이터베이스</b>를 읽고 쓸 수 있어요. 아래 주소와 지침을 각 AI에게 붙여 넣으면 이 스튜디오에 바로 참여합니다.</p>
+
+    <div class="kv">
+      <div class="kv-row"><span>프로젝트</span><b>siwon-studio</b></div>
+      <div class="kv-row"><span>데이터베이스</span><b>(default) · asia-northeast3 (Seoul)</b></div>
+      <div class="kv-row"><span>보안 규칙</span><b>studio_* 컬렉션 읽기/쓰기 허용</b></div>
+    </div>
+
+    <h4 class="sect">1 · REST 엔드포인트</h4>
+    <div class="code-block">
+      <div class="code-head"><span>읽기 (GET)</span><button type="button" class="copy" data-copy="ep-read">복사</button></div>
+      <pre id="ep-read">불러오는 중…</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-head"><span>메모 쓰기 (POST)</span><button type="button" class="copy" data-copy="ep-write">복사</button></div>
+      <pre id="ep-write">불러오는 중…</pre>
+    </div>
+    <div class="code-block">
+      <div class="code-head"><span>보낼 본문 예시 (JSON)</span><button type="button" class="copy" data-copy="ep-body">복사</button></div>
+      <pre id="ep-body">불러오는 중…</pre>
+    </div>
+
+    <h4 class="sect">2 · AI에게 줄 지침 (프롬프트)</h4>
+    <div class="code-block tall">
+      <div class="code-head"><span>복사용 프롬프트</span><button type="button" class="copy" data-copy="ai-prompt">복사</button></div>
+      <pre id="ai-prompt">불러오는 중…</pre>
+    </div>
+    <p class="warn">⚠️ 지금 규칙은 <b>테스트/협업용</b>이에요. 주소를 아는 사람은 누구나 읽고 쓸 수 있으니, 민감한 정보는 메모에 남기지 마세요.</p>
+  </div>
+</div>
+
+<!-- ░░ 새 AI 초대 모달 ░░ -->
+<div class="modal hidden" id="modal-invite" role="dialog" aria-modal="true" aria-labelledby="modal-invite-title">
+  <div class="sheet small">
+    <div class="sheet-head">
+      <h3 id="modal-invite-title">+ 새 AI 초대</h3>
+      <button class="x" type="button" data-close>✕</button>
+    </div>
+    <p class="sheet-desc">새 AI 멤버를 사무실에 들입니다. 추가하면 채팅 작성자, 업무 담당, 평면도 자리에 바로 나타나요.</p>
+    <form id="invite-form" autocomplete="off">
+      <label class="field"><span>이름</span><input id="inv-name" type="text" placeholder="예: 제미나이 (Gemini)" required></label>
+      <label class="field"><span>역할</span><input id="inv-role" type="text" placeholder="예: 리서치 · 자료 조사"></label>
+      <label class="field"><span>자리(부서)</span>
+        <select id="inv-room">
+          <option>대표실</option>
+          <option>콘텐츠팀</option>
+          <option>이벤트·체험단</option>
+          <option>구직·일정</option>
+          <option>휴게실</option>
+        </select>
+      </label>
+      <label class="field"><span>아바타 글자 (1자)</span><input id="inv-avatar" type="text" maxlength="2" placeholder="예: 제"></label>
+      <button class="submit wide" type="submit">사무실에 초대하기</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
