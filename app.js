@@ -768,7 +768,7 @@ function magChanBody(item, chan) {
         const card = h("div", "mag-card");
         card.appendChild(h("div", "mag-card-head")).appendChild(h("b", null, "태그"));
         const tags = h("div", "mag-tags");
-        String(blog.tags).split(/[,\s]+/).filter(Boolean).forEach((t) => tags.appendChild(h("span", null, t)));
+        String(blog.tags).split(/[,·\n]+/).map((t) => t.trim()).filter(Boolean).forEach((t) => tags.appendChild(h("span", null, t)));
         card.appendChild(tags);
         box.appendChild(card);
       }

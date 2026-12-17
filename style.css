@@ -634,7 +634,8 @@ body{
 .mag-card{background:#16161c;border:1px solid #26262f;border-radius:13px;padding:12px 13px}
 .mag-card.hl{background:linear-gradient(150deg,#1d1a24,#16161c);border-color:#332c40}
 .mag-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.mag-card-head b{font-size:10px;font-weight:800;letter-spacing:.14em;color:#8b7ba8}
+.mag-card-head b{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#8b7ba8}
+.mag-card-head b .mag-slideno{letter-spacing:0}
 .mag-card-title{margin:0 0 4px;font-size:13.5px;font-weight:800;color:#f2eff6;line-height:1.4}
 .mag-card-body{margin:0;font-size:12px;line-height:1.68;color:#b9b6c7;white-space:pre-wrap;overflow-wrap:anywhere}
 .mag-card-body.small{font-size:11px;color:#a3a0b2}
